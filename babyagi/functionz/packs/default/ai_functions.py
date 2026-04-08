@@ -3,14 +3,21 @@
 from functionz.core.framework import func
 
 @func.register_function(
-    metadata={"description": "GPT Call function using LiteLLm"},
-    imports=["litellm"],
-    key_dependencies=["openai_api_key"]
+    metadata={"description": "LLM Call function using Ollama via LiteLLM"},
+    imports=["litellm"]
 )
 def gpt_call(prompt: str) -> str:
     from litellm import completion
+    from babyagi.config import LLM_MODEL, LLM_API_BASE, LLM_API_KEY
     messages = [{"role": "user", "content": prompt}]
-    response = completion(model="gpt-4o", messages=messages)
+    kwargs = {
+        "model": LLM_MODEL,
+        "api_base": LLM_API_BASE,
+        "messages": messages
+    }
+    if LLM_API_KEY:
+        kwargs["api_key"] = LLM_API_KEY
+    response = completion(**kwargs)
     return response['choices'][0]['message']['content']
 
 @func.register_function(
@@ -78,8 +85,7 @@ def generate_missing_descriptions() -> None:
 
 @func.register_function(
     metadata={"description": "Embeds an input using LiteLLM"},
-    imports=["litellm"],
-    key_dependencies=["openai_api_key"]
+    imports=["litellm"]
 )
 def embed_input(input_text: str, model: str = "text-embedding-ada-002", 
                 encoding_format: str = "float", dimensions: int = None, 
@@ -88,8 +94,6 @@ def embed_input(input_text: str, model: str = "text-embedding-ada-002",
     import os
 
     # Set OpenAI API Key from environment variables
-    os.environ['OPENAI_API_KEY'] = os.getenv('OPENAI_API_KEY')
-
     # Prepare the embedding request with optional parameters
     embedding_params = {
         "model": model,

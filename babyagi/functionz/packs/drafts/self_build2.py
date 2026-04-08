@@ -22,6 +22,7 @@ from functionz.core.framework import func
     ]
 )
 def generate_and_process_queries(user_description: str, num_queries: int) -> dict:
+    from babyagi.config import LLM_MODEL
     """
     Generates X synthetic queries based on the user description and processes each query
     using the choose_or_create_function.
@@ -74,7 +75,7 @@ Number of Queries to Generate:
 
     try:
         generation_response = completion(
-            model="gpt-4o-mini",
+            model=LLM_MODEL,
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": generation_prompt}

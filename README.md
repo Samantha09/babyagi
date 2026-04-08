@@ -1,5 +1,7 @@
 # BabyAGI
 
+[中文文档](README_CN.md)
+
 > [!NOTE]
 > The original BabyAGI from March 2023 introduced task planning as a method for developing autonomous agents. This project has been archived and moved to the [babyagi_archive](https://github.com/yoheinakajima/babyagi_archive) repo (September 2024 snapshot).
 

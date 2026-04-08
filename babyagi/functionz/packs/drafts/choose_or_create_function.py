@@ -16,6 +16,7 @@ from functionz.core.framework import func
     ]
 )
 def choose_or_create_function(user_input: str) -> dict:
+    from babyagi.config import LLM_MODEL
     """
     Takes user input, compares against existing functions, decides whether to use an existing function or generate a new one, then executes the function with generated parameters.
 
@@ -74,7 +75,7 @@ Available Functions:
 
     try:
         decision_response = completion(
-            model="gpt-4o-mini",
+            model=LLM_MODEL,
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": decision_prompt}
@@ -162,7 +163,7 @@ Available Functions:
                 extra = 'forbid'  # This sets 'additionalProperties' to False
 
         param_response = completion(
-            model="gpt-4o-mini",
+            model=LLM_MODEL,
             messages=[
                 {"role": "system", "content": "You are an assistant that provides only JSON-formatted data, with no additional text."},
                 {"role": "user", "content": param_prompt}

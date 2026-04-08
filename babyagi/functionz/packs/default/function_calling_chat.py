@@ -11,7 +11,7 @@ import litellm
     },
     imports=["litellm", "json"],
     dependencies=["get_function_wrapper", "execute_function_wrapper"],
-    key_dependencies=["OPENAI_API_KEY"]  # Ensure this key is set in your environment
+    key_dependencies=[]
 )
 def chat_with_functions(chat_history, available_function_names) -> str:
     def map_python_type_to_json(python_type: str) -> dict:
@@ -108,9 +108,10 @@ def chat_with_functions(chat_history, available_function_names) -> str:
             raise ValueError(f"Function '{func_name}' not found in the database.")
 
 
+    from babyagi.config import LLM_MODEL
     # Call LiteLLM's completion API with the user message and available tools
     response = litellm.completion(
-        model="gpt-4-turbo",
+        model=LLM_MODEL,
         messages=chat_context,
         tools=tools,
         tool_choice="auto"
@@ -152,7 +153,7 @@ def chat_with_functions(chat_history, available_function_names) -> str:
 
         # Call LiteLLM again with the updated context including function responses
         second_response = litellm.completion(
-            model="gpt-4-turbo",
+            model=LLM_MODEL,
             messages=chat_context
         )
 

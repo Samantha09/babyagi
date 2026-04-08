@@ -34,7 +34,7 @@ def execute_code_in_sandbox(code: str):
 @babyagi.register_function(
     metadata={"description": "Calls the OpenAI API (gpt-3.5-turbo) to generate code and execute it in an E2B sandbox."},
     imports=["litellm", "os"],
-    key_dependencies=["openai_api_key"],
+    key_dependencies=[],
     dependencies=["execute_code_in_sandbox"]
 )
 def chat_with_llm_and_execute(user_message: str):
@@ -46,15 +46,11 @@ def chat_with_llm_and_execute(user_message: str):
     :return: Results from the executed code and logs.
     """
     from litellm import completion
-  
-    # Load OpenAI API key from environment
-    api_key = globals()['openai_api_key']
-
-    # Define the message for the LLM
+    from babyagi.config import LLM_MODEL
     messages = [{"role": "user", "content": user_message}]
 
     # Call the LLM using litellm completion method
-    response = completion(model="gpt-3.5-turbo", messages=messages)
+    response = completion(model=LLM_MODEL, messages=messages)
     llm_generated_code = response['choices'][0]['message']['content']
 
     # Execute the generated code in the E2B sandbox

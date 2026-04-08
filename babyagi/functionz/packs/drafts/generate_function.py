@@ -42,6 +42,7 @@ def fetch_existing_functions(description: str) -> dict:
     ]
 )
 def analyze_internal_functions(description: str, existing_functions: str, intermediate_steps: list) -> dict:
+    from babyagi.config import LLM_MODEL
     """
     Analyzes existing functions to identify reusable and reference functions.
 
@@ -99,7 +100,7 @@ def analyze_internal_functions(description: str, existing_functions: str, interm
     # Step 2.1: Make the LLM call using JSON mode with Pydantic model
     try:
         display_response = completion(
-            model="gpt-4o-mini",
+            model=LLM_MODEL,
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": display_prompt}
@@ -184,6 +185,7 @@ def fetch_function_codes(function_names, intermediate_steps):
     ]
 )
 def determine_required_external_apis(description: str, intermediate_steps: list) -> dict:
+    from babyagi.config import LLM_MODEL
     """
     Determines required external APIs based on the user's function description.
 
@@ -235,7 +237,7 @@ def determine_required_external_apis(description: str, intermediate_steps: list)
 
     try:
         api_response = completion(
-            model="gpt-4o-mini",
+            model=LLM_MODEL,
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": prompt_for_apis}
@@ -284,6 +286,7 @@ def determine_required_external_apis(description: str, intermediate_steps: list)
     ]
 )
 def handle_api_documentation(api_name: str, description: str, intermediate_steps: list) -> dict:
+    from babyagi.config import LLM_MODEL
     """
     Searches API documentation for a given API and extracts relevant information.
 
@@ -375,7 +378,7 @@ def handle_api_documentation(api_name: str, description: str, intermediate_steps
 
     try:
         link_selection_response = completion(
-            model="gpt-4o-mini",
+            model=LLM_MODEL,
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": link_selection_prompt}
@@ -451,7 +454,7 @@ Based on the new information, extract any additional relevant API methods, endpo
         for chunk in extraction_prompt_chunks:
             try:
                 extraction_response = completion(
-                    model="gpt-4o-mini",
+                    model=LLM_MODEL,
                     messages=[
                         {"role": "system", "content": system_prompt},
                         {"role": "user", "content": chunk}
@@ -517,6 +520,7 @@ Based on the new information, extract any additional relevant API methods, endpo
     ]
 )
 def generate_final_function_code(description: str, reusable_function_code: dict, reference_function_code: dict, api_contexts: list, intermediate_steps: list) -> dict:
+    from babyagi.config import LLM_MODEL
     """
     Generates the final function code using all gathered information.
 
@@ -618,7 +622,7 @@ def generate_final_function_code(description: str, reusable_function_code: dict,
     for chunk in final_prompt_chunks:
         try:
             final_response = completion(
-                model="gpt-4o-mini",
+                model=LLM_MODEL,
                 messages=[
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": chunk}

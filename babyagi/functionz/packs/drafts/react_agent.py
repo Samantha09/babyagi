@@ -6,9 +6,10 @@ from functionz.core.framework import func
     },
     imports=["litellm", "json", "copy"],
     dependencies=["get_function_wrapper", "execute_function_wrapper", "get_all_functions_wrapper"],
-    key_dependencies=["OPENAI_API_KEY"]
+    key_dependencies=[]
 )
 def react_agent(input_text) -> str:
+    from babyagi.config import LLM_MODEL
     def map_python_type_to_json(python_type: str) -> dict:
         type_mapping = {
             "str": {"type": "string"},
@@ -107,7 +108,7 @@ def react_agent(input_text) -> str:
 
             # Call LiteLLM's completion API with the chat context and tools
             response = litellm.completion(
-                model="gpt-4-turbo",
+                model=LLM_MODEL,
                 messages=chat_context,
                 tools=tools,
                 tool_choice="auto",
